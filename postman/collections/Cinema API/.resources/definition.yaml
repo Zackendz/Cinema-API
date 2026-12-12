@@ -1,0 +1,4 @@
+$kind: collection
+description: "Postman collection for the Cinema API. 28 requests: 7 per entity - Get all, Get by id, Create, Update, Get by id after update (to prove the update was saved), Get missing id for 404, Delete. Run the app first, then run the folders in order: Movies, Halls, Customers, Tickets. The Ticket create uses id 1 for movie, hall and customer, so create those first."
+variables:
+  baseUrl: http://localhost:8080

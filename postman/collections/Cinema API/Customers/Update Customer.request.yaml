@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/customers/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ziko",
+      "email": "ziko.elkihel@gmail.com"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 200", function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

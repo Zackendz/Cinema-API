@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "price": 50,
+      "seatNumber": "A12",
+      "showTime": "2026-12-20 19:00",
+      "movie": { "id": 1 },
+      "hall": { "id": 1 },
+      "customer": { "id": 1 }
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 201", function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 3000
