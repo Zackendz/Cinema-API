@@ -9,8 +9,8 @@ import jakarta.persistence.OneToMany
 
 @Entity
 class Customer(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id     //praimery key
+    @GeneratedValue(GenerationType.IDENTITY)
     var id: Long? = null,
     var name: String = "",
     var email: String = "",

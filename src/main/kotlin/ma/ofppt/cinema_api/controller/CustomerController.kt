@@ -2,15 +2,9 @@ package ma.ofppt.cinema_api.controller
 
 import ma.ofppt.cinema_api.entity.Customer
 import ma.ofppt.cinema_api.service.CustomerService
+import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
-import org.springframework.web.bind.annotation.DeleteMapping
-import org.springframework.web.bind.annotation.GetMapping
-import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.PutMapping
-import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/api/customers")
@@ -18,41 +12,32 @@ class CustomerController(
     private val customerService: CustomerService
 ) {
     @GetMapping
-    fun getAllCustomers(): List<Customer> {
-        return customerService.getAllCustomers()
+    fun getAll(): ResponseEntity<List<Customer>> {
+        return ResponseEntity.ok(customerService.getAllCustomers())
     }
     @GetMapping("/{id}")
-    fun getCustomerById(@PathVariable id: Long): ResponseEntity<Customer> {
+    fun getById(@PathVariable id: Long): ResponseEntity<Customer> {
         val customer = customerService.getCustomerById(id)
-        return if (customer != null) {
-            ResponseEntity.ok(customer)
-        } else {
-            ResponseEntity.notFound().build()
-        }
+            ?: return ResponseEntity.notFound().build()
+        return ResponseEntity.ok(customer)
     }
     @PostMapping
-    fun saveCustomer(@RequestBody customer: Customer): ResponseEntity<Customer> {
-        val savedCustomer = customerService.saveCustomer(customer)
-        return ResponseEntity.status(201).body(savedCustomer)
+    fun create(@RequestBody customer: Customer): ResponseEntity<Customer> {
+        val saved = customerService.createCustomer(customer)
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved)
     }
     @PutMapping("/{id}")
-    fun updateCustomer(
+    fun update(
         @PathVariable id: Long,
         @RequestBody customer: Customer
     ): ResponseEntity<Customer> {
-        val existingCustomer = customerService.getCustomerById(id)
-        return if (existingCustomer != null) {
-            customer.id = id
-            ResponseEntity.ok(customerService.saveCustomer(customer))
-        } else {
-            ResponseEntity.notFound().build()
-        }
+        val updated = customerService.updateCustomer(id, customer)
+            ?: return ResponseEntity.notFound().build()
+        return ResponseEntity.ok(updated)
     }
     @DeleteMapping("/{id}")
-    fun deleteCustomer(@PathVariable id: Long): ResponseEntity<Void> {
-        val existingCustomer = customerService.getCustomerById(id)
-        return if (existingCustomer != null) {
-            customerService.deleteCustomer(id)
+    fun delete(@PathVariable id: Long): ResponseEntity<Void> {
+        return if (customerService.deleteCustomer(id)) {
             ResponseEntity.noContent().build()
         } else {
             ResponseEntity.notFound().build()

@@ -5,7 +5,7 @@ import ma.ofppt.cinema_api.repository.CustomerRepository
 import org.springframework.stereotype.Service
 
 @Service
-class CustomerService(
+class   CustomerService(
     private val customerRepository: CustomerRepository){
     fun getAllCustomers(): List<Customer> {
         return customerRepository.findAll()
@@ -13,10 +13,18 @@ class CustomerService(
     fun getCustomerById(id: Long): Customer? {
         return customerRepository.findById(id).orElse(null)
     }
-    fun saveCustomer(customer: Customer): Customer {
+    fun createCustomer(customer: Customer): Customer {
+        customer.id = null
         return customerRepository.save(customer)
     }
-    fun deleteCustomer(id: Long) {
+    fun updateCustomer(id:Long,customer:Customer):Customer?{
+        val existingCustomer=customerRepository.findById(id).orElse(null)?:return null
+        customer.id=id
+        return customerRepository.save(customer)
+    }
+    fun deleteCustomer(id: Long): Boolean {
+        val customer = customerRepository.findById(id).orElse(null) ?: return false
         customerRepository.deleteById(id)
+    return true
     }
 }

@@ -17,12 +17,12 @@ class Ticket(
     var seatNumber: String = "",
     var showTime: String = "",
     @ManyToOne      //N-1
-    @JoinColumn(name = "movie_id")       //foreign key(movie_id)
+    @JoinColumn(name = "movie_id")
     var movie: Movie? = null,
     @ManyToOne      //N-1
-    @JoinColumn(name = "hall_id")        //foreign key(hall_id)
+    @JoinColumn(name = "hall_id")
     var hall: Hall? = null,
     @ManyToOne      //N-1
-    @JoinColumn(name = "customer_id")    //foreign key(customer_id)
+    @JoinColumn(name = "customer_id")
     var customer: Customer? = null
 )
