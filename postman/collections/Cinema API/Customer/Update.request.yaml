@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/customers/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"client11\",\r
+
+    \    \"email\":\"client11@example.com\"\r
+
+    \    }"
+order: 8384

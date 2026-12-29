@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8080/api/halls
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"Hall 1\",\r
+
+    \    \"capacity\":120\r
+
+    \    }"
+order: 1000

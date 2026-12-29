@@ -2,9 +2,10 @@
 workspace:
   id: 67332db2-dfef-46b6-8f75-17442519c55d
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
 cloudResources:
-  collections:
-    ../postman/collections/Cinema API: 98523b1c-a01e-4161-af75-a5f38b78784a
+  collections: {}
 
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:

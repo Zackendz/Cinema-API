@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/tickets/6
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\":\"Dune\",\r
+
+    \    \"genre\":\"Sci-Fi\",\r
+
+    \    \"durationMinutes\":150,\r
+
+    \    \"releaseYear\":2024\r
+
+    }"
+order: 6000

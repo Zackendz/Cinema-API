@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/tickets/6
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"price\":80,\r
+
+    \    \"seatNumber\":\"A12\",\r
+
+    \    \"showTime\":\"2026-12-20 19:00\",\r
+
+    \    \"movie\":{\"id\":2},\r
+
+    \    \"hall\":{\"id\":2},\r
+
+    \    \"customer\":{\"id\":2}\r
+
+    \    }"
+order: 2469
