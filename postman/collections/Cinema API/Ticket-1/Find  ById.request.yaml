@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:8080/api/tickets/6
+url: http://localhost:8080/api/tickets/1
 method: GET
 body:
   type: json
